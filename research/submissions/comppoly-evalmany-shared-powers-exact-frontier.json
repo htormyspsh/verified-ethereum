@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "CompPoly shared-powers batch evaluation exact frontier: evalManySharedPowers equals Horner batch, power-table split, truncation and max-size sharpness (formal)",
+  "claim": "Over the pinned CompPoly@afb9b1363984a70f10e24bd597f6ff40ebc8afbb modules CompPoly.Univariate.ManyEval.Basic and CompPoly.Univariate.BatchEval.Naive, imported directly with a baseline-only root statement, for every semiring R, every array polys of canonical polynomials, every point x, coefficient/power arrays coeffs and powers, polynomial p, point array xs, and naturals m and n: (1) the shared-powers batch evaluator is exactly the independent Horner batch: evalManySharedPowers polys x = evalManyHorner polys x, with size polys.size and entry i the evaluation of polys[i] at x (0 past the end); (2) the power table is exact: (powerTable x n).size = n, entry i is x^i for i<n and 0 otherwise, and the split law powerTable x (m+n) = powerTable x m ++ (powerTable x n).map (x^m * .) holds; (3) evalWithPowers is exactly the truncated dot product sum over j < min coeffs.size powers.size of coeffs[j]*powers[j], and entries at or past that minimum are invisible: truncating both arrays to the minimum changes nothing; (4) maxCoeffSize is the sharp table length: every q in polys has q.size <= maxCoeffSize polys, and either maxCoeffSize polys = 0 or some q in polys attains it, so the shared table is never short and never longer than the largest stored polynomial requires; (5) the naive batch evaluators agree exactly: evalBatch p xs = evalBatchHorner p xs, size xs.size, entry i the evaluation of p at xs[i] (0 past the end). Together these pin the exact semantics of CompPoly's many-polynomial shared-powers evaluation path against its Horner specification, including where truncation loses information and why the maxCoeffSize table length is exactly sufficient.",
+  "novelty": "Upstream CompPoly.Univariate.ManyEval.Basic defines maxCoeffSize, powerTable/powerTableLoop, evalWithPowers/evalWithPowersLoop, evalManyHorner and evalManySharedPowers with no theorems at all in the module, and BatchEval.Naive defines evalBatch/evalBatchHorner likewise without lemmas; the only upstream evaluation lemma is the single-polynomial eval_horner_eq_eval in Univariate.Basic. No upstream or track result states that the shared-powers path computes the Horner batch, the power-table entry/split law, the evalWithPowers truncation frontier, or maxCoeffSize sharpness. Three-gate check 2026-12-24: credited ledger 1098 research submission slugs at canonical research 2e5689ce with no evalmany/powertable/maxcoeff/evalbatch/manyeval/comppoly slug; research artifacts tree (1059 entries, bricks proxy) likewise 0 for those keywords; GitHub PR search in MuncleUscles/verified-ethereum for evalManySharedPowers, evalManyHorner, powerTable, maxCoeffSize, evalWithPowers, evalBatchHorner and the slug each 0. No open competitor. The family is disjoint from prodRound/committed-word (leanVM prover tables), wordbytes/hashsig codecs, gkr scheduling, bridge-elf placement, leansphincs-digits and the PolyFun freshCharge charge accounting: it is the CompPoly dense-polynomial batch-evaluation semantics used by the pinned stack's polynomial commitments.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/afb9b1363984a70f10e24bd597f6ff40ebc8afbb/CompPoly/Univariate/ManyEval/Basic.lean",
+      "relationship": "Upstream ManyEval.Basic: definitions of maxCoeffSize, powerTable, evalWithPowers, evalManyHorner, evalManySharedPowers only; the module contains no theorems, so no correctness, truncation, or sharpness statement exists upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/afb9b1363984a70f10e24bd597f6ff40ebc8afbb/CompPoly/Univariate/BatchEval/Naive.lean",
+      "relationship": "Upstream BatchEval.Naive: evalBatch and evalBatchHorner definitions only, no agreement lemma."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/afb9b1363984a70f10e24bd597f6ff40ebc8afbb/CompPoly/Univariate/Basic.lean",
+      "relationship": "Upstream Univariate.Basic: eval/evalHorner definitions and eval_horner_eq_eval for a single polynomial. It says nothing about batch evaluators, power tables, truncation, or maxCoeffSize; this result lifts it to the exact batch semantics."
+    }
+  ],
+  "research_direction": "CompPoly dense univariate batch evaluation: exact shared-powers semantics, truncation frontier, and sharp power-table length",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/afb9b1363984a70f10e24bd597f6ff40ebc8afbb/CompPoly/Univariate/ManyEval/Basic.lean",
+        "title": "CompPoly.Univariate.ManyEval.Basic (evalManySharedPowers/powerTable/evalWithPowers/maxCoeffSize)",
+        "relationship": "Imported directly: the shared-powers batch evaluator whose exact frontier is proved.",
+        "priority_evidence": "Upstream definitions only, no theorems in the module.",
+        "authors": [
+          "CompPoly contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Direct reading of pinned CompPoly ManyEval.Basic and BatchEval.Naive: evalManySharedPowers builds one powerTable of length maxCoeffSize and folds evalWithPowers over the batch, but upstream never proves it equals the Horner batch, never characterizes the table, the truncation at min size, or why maxCoeffSize suffices and is sharp."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-evalmany-shared-powers-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/comppoly-evalmany-shared-powers-exact-frontier.json --lean. Locally verified with Lean 4.36.0 against pinned CompPoly@afb9b1363984 (EthLib package checkout at the policy pin) (lean --trust=0 exit 0); #print axioms Contribution.result = [propext, Classical.choice, Quot.sound]. No sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the CompPoly shared-powers batch-evaluation family after three-gate duplicate checks found no evalMany/powerTable/maxCoeffSize prior work on the track; proved evalManySharedPowers = evalManyHorner with exact size/entries, the powerTable entry and split laws, the evalWithPowers truncated-dot-product frontier with invisibility past the minimum, maxCoeffSize sharpness, and evalBatch = evalBatchHorner against pinned CompPoly."
+  },
+  "limitations": "Semiring coefficients only (the upstream evaluators' own generality); the statement is about the dense coefficient-array semantics of CompPoly's batch evaluators, not about any concrete field instantiation, NTT path, or leanVM caller. evalWithPowers truncation is characterized, not removed: coefficients past the power table length genuinely do not contribute."
+}
