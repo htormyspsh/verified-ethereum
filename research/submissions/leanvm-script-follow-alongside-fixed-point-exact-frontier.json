@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM Script follow/alongside fixed point exact frontier: alongside p (follow p) = follow p, bind heads compose or collapse to default (formal)",
+  "claim": "Over the pinned leanEthereum/leanVM@ce9d18fe Spec.Prover.Script (LeanVM.Prover.Script.follow, the script of a verifier program that reads nothing, and LeanVM.Prover.Script.alongside, a prover script beside a verifier program; imported directly, baseline-only root, 0 hypotheses beyond Inhabited instances): (1) the fixed point alongside p (follow p) = follow p for every verifier program p; (2) follow after a bind composes exactly at the ret, sample and grind heads: follow ((ret a).bind q) = follow (q a), follow ((sample k).bind q) = sample (fun c => follow ((k c).bind q)), follow ((grind b k).bind q) = grind (follow (k.bind q)); (3) at the fail, read, commit and query heads follow after any bind collapses exactly to ret default, so the continuation q is erased there and only there among the seven heads.",
+  "novelty": "Checked 2026-12-25: credited research tree 1205 submission slugs and 1166 artifact bricks contain no follow or alongside slug and no fixed-point slug; PR search: slug 0 hits, Script.follow 1 closed, Script.alongside 11 closed with 0 open, follow+alongside 11 closed with 0 open. Neighbours cover desync boundaries, leaf-move dispatch and transcript lockstep of follow/alongside against concrete phases; none states the universal fixed point alongside p (follow p) = follow p together with the seven-head bind classification (ret/sample/grind compose, fail/read/commit/query erase the continuation to ret default). Root stated directly over upstream LeanVM.Prover.Script.follow/alongside and LeanVM.Protocol.Compile.VerifierProgram, zero candidate-defined definitions in the statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1389",
+      "relationship": "Closed: exact desync boundary of the prover Script against the verifier program. Head desync classification, not the alongside/follow fixed point or the bind-head erasure classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2397",
+      "relationship": "Closed: Script leaf moves exact, follow/alongside dispatch. Leaf dispatch equations, not the universal fixed point over every verifier program."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Prover/Script.lean",
+      "relationship": "Pinned Script.follow/alongside definitions used directly in the root statement."
+    }
+  ],
+  "research_direction": "leanVM honest prover script language: follow/alongside composition laws",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Prover/Script.lean",
+        "title": "leanVM Spec.Prover.Script (prover script language)",
+        "relationship": "Imported directly (Spec.Prover.Script): the honest prover's move language beside the verifier program.",
+        "priority_evidence": "Upstream Script.lean defines follow/alongside with no theorems about either; checked at pinned ce9d18fe.",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Reserve scout 2026-12-25 for VE reserve2 (judging #5411 executor-fill, one allocate reserve left): three-gate duplicate checks (credited slugs, artifact bricks, open+merged PR titles) rejected openly competed executor-loop fuel, Guest.Batch, Kraken Mem and sponge candidates; Script.follow/alongside had no credited slug and no open PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-script-follow-alongside-fixed-point-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-script-follow-alongside-fixed-point-exact-frontier.json --lean. Locally verified with Lean 4.36.0 against pinned Spec.Prover.Script (leanVM@ce9d18fe) (lean --trust=0 exit 0); #print axioms Contribution.result = [propext, Quot.sound]. No sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Script.follow/alongside family after three-gate duplicate checks; proved the alongside/follow fixed point by induction on the verifier program and the seven-head bind classification by rfl head equations against pinned Spec.Prover.Script."
+  },
+  "limitations": "Script-language layer only: this does not run either script against a transcript, does not claim follow preserves reads, commitments or queries (it erases them to default, as classified), and says nothing about concrete prover phases."
+}
