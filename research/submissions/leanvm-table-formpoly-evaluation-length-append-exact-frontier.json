@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM table formPoly exact frontier: monomial-sum evaluation, exact coefficient length, append split and empty fiber (formal)",
+  "claim": "Over the pinned leanEthereum/leanVM@ce9d18fe Spec.Prover.Table (LeanVM.Prover.formPoly/termPoly/addCoeffs and the verifier polyEval, imported directly, baseline-only root): for every column-line assignment line, term lists terms/terms2 and point x, (1) polyEval (formPoly terms line) x is exactly the sum over terms of coefficient times the product over its columns of the line values (line i).1 + (line i).2 * x; (2) the coefficient list length is exactly the maximum over terms of (columns + 1), 0 for no terms; (3) formPoly of an append is addCoeffs of the two formPolys; (4) formPoly terms line = [] iff terms = []; and (5) a single unit monomial in column i recovers the line exactly: formPoly [([i],1)] line = [(line i).1, (line i).2].",
+  "novelty": "Checked 2026-12-27: credited research tree 1296 submission slugs and 1257 artifact bricks contain no termPoly/formPoly/activePoly slug (only tablepoly cubic-coefficient); PR search termPoly 10 / formPoly 9 with one open PR (#2194 homogeneity and permutation invariance, a different component set) and closed neighbours on Form.evaluate denotation, termPoly fiber and top coefficient, distinguished in prior_art. None states the exact coefficient-length census together with the append addCoeffs split, the empty fiber and single-monomial line recovery of formPoly, the polynomial expansion the table sumcheck prover (activePoly/tableRound) runs each round. Root stated directly over upstream LeanVM.Prover.formPoly, zero candidate-defined definitions in the statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2194",
+      "relationship": "Open: termPoly/formPoly homogeneity and permutation invariance, rowLine endpoints. Scaling/permutation components only; no length census, append split, empty fiber or line recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2829",
+      "relationship": "Closed: formPoly denotes Form.evaluate along column lines, active/table round evaluation. Denotation against Form.evaluate, not the coefficient-list length/append/empty exactness here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3661",
+      "relationship": "Closed: termPoly exact fiber, length and head/last coefficients of a single monomial. Single-term fiber only; no formPoly sum evaluation, append split or empty fiber."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2945",
+      "relationship": "Closed: formPoly top coefficient attained iff max-length slope products do not cancel. Top coefficient only, not the full length census or append law."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Prover/Table.lean",
+      "relationship": "Pinned termPoly/formPoly definitions used directly in the root statement; activePoly/tableRound consume formPoly in the table sumcheck."
+    }
+  ],
+  "research_direction": "leanVM table sumcheck prover: form polynomial expansion over column lines",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Prover/Table.lean",
+        "title": "leanVM Spec.Prover.Table (table sumcheck prover)",
+        "relationship": "Imported directly (Spec.Prover.Table): formPoly expands a table's batched forms/constraints along row lines for activePoly.",
+        "priority_evidence": "Upstream Table.lean defines termPoly/formPoly with no theorems about them; checked at pinned ce9d18fe.",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Reserve scout 2026-12-27 for VE reserve2 (judging keccak-stepsums #5765, one script-follow reserve left, merkle-tranche #5669 merit-rejected): three-gate duplicate checks rejected openly competed or credited executor, Script, WHIR, bus, codec, batching, columns, CostMachine and LeanDA families; formPoly had no credited slug and its one open PR covers homogeneity/permutation only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-table-formpoly-evaluation-length-append-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-table-formpoly-evaluation-length-append-exact-frontier.json --lean. Locally verified with Lean 4.36.0 against pinned Spec.Prover.Table (leanVM@ce9d18fe) (lean --trust=0 exit 0); #print axioms Contribution.result = [propext, Classical.choice, Quot.sound]. No sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the formPoly family after three-gate duplicate checks; proved the monomial-sum evaluation, exact coefficient-length census, append addCoeffs split, empty fiber and single-monomial line recovery against pinned Spec.Prover.Table."
+  },
+  "limitations": "Coefficient-list exactness only: this does not claim the table sumcheck round is accepted, nor that the terms tableTermsOf batches are the verifier's; evaluation is at a single point x, not a fiber classification of formPoly as a whole."
+}
